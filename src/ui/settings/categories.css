@@ -1,0 +1,184 @@
+/* Settings > Category management. Reuses --teal / --line / --muted / --card from src/index.css. */
+.category-section {
+  --cat-danger: #b91c1c;
+}
+
+.category-section h3 {
+  font-size: 1rem;
+  margin: 16px 0 4px;
+}
+
+.cm-list {
+  list-style: none;
+  margin: 0 0 8px;
+  padding: 0;
+}
+
+.cm-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  border-bottom: 1px solid var(--line);
+}
+
+.cm-main {
+  flex: 1;
+  min-width: 0;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 8px 4px 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+}
+
+.cm-name {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.cm-emoji {
+  font-size: 1.4rem;
+  line-height: 1;
+}
+
+.cm-edit-hint {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.cm-btn {
+  flex: none;
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--teal);
+  font: inherit;
+}
+
+.cm-btn:disabled {
+  opacity: 0.35;
+}
+
+.cm-unhide {
+  padding: 0 12px;
+  font-weight: 600;
+}
+
+.cm-hidden {
+  margin-top: 16px;
+}
+
+.cm-hidden summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  font-weight: 600;
+}
+
+.cm-editor {
+  margin: 8px 0;
+  padding: 12px;
+  border: 1px solid var(--teal);
+  border-radius: 12px;
+  background: #f1faf9;
+}
+
+.cm-field {
+  display: block;
+}
+
+.cm-field span {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.cm-field input {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  color: inherit;
+  /* 16px stops iOS zooming into the field on focus */
+  font: inherit;
+  font-size: 16px;
+}
+
+.cm-icons {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.cm-icon-btn {
+  min-height: 48px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  font-size: 1.5rem;
+  line-height: 1;
+  padding: 0;
+}
+
+.cm-icon-btn[aria-pressed='true'] {
+  border: 2px solid var(--teal);
+  background: #d5f0ec;
+}
+
+.cm-error {
+  margin: 8px 0 0;
+  color: var(--cat-danger);
+  font-size: 0.9rem;
+}
+
+.cm-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.cm-actions .btn {
+  margin-top: 0;
+}
+
+.cm-save {
+  background: var(--teal);
+  color: #fff;
+}
+
+.cm-danger-outline {
+  margin-top: 16px;
+  border-color: var(--cat-danger);
+  color: var(--cat-danger);
+}
+
+.cm-danger {
+  border-color: var(--cat-danger);
+  background: var(--cat-danger);
+  color: #fff;
+}
+
+.cm-confirm {
+  margin-top: 16px;
+  padding: 12px;
+  border: 1px solid var(--cat-danger);
+  border-radius: 10px;
+  background: #fff5f5;
+}
+
+.cm-confirm p {
+  margin: 0;
+  font-weight: 600;
+}
