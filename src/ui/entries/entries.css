@@ -1,0 +1,390 @@
+/* Entries tab. Colours reuse the tokens defined in src/index.css. */
+.entries-screen {
+  --income: #15803d;
+  --expense: #b91c1c;
+  /* room for the floating ＋ button above the last row */
+  padding-bottom: 88px;
+  min-height: 100%;
+}
+
+.amount-income {
+  color: var(--income);
+}
+
+.amount-expense {
+  color: var(--expense);
+}
+
+/* ---- totals card ---- */
+.totals-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 8px 12px;
+  margin-bottom: 16px;
+}
+
+.totals-block + .totals-block {
+  border-top: 1px solid var(--line);
+  margin-top: 8px;
+  padding-top: 8px;
+}
+
+.totals-currency {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+}
+
+.totals-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 4px 0 0;
+}
+
+.totals-grid dt {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.totals-grid dd {
+  margin: 2px 0 0;
+  font-weight: 700;
+  font-size: 0.95rem;
+  overflow-wrap: anywhere;
+}
+
+/* ---- month list ---- */
+.empty-month {
+  text-align: center;
+  padding: 48px 16px;
+}
+
+.empty-month p {
+  margin: 4px 0;
+}
+
+.day-heading {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--muted);
+  margin: 16px 4px 6px;
+}
+
+.entry-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 56px;
+  margin-bottom: 6px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+}
+
+.entry-icon {
+  flex: none;
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.entry-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.entry-name {
+  font-weight: 600;
+}
+
+.entry-note {
+  color: var(--muted);
+  font-size: 0.85rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.entry-amount {
+  flex: none;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- floating ＋ ---- */
+.fab {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 16px);
+  z-index: 10;
+  width: 56px;
+  height: 56px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--teal);
+  color: #fff;
+  font-size: 2rem;
+  line-height: 1;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+/* ---- Entry form sheet ----
+   Always mounted. Closed = moved off-screen + inert (NOT display:none or
+   visibility:hidden, which would make amount.focus() fail in the ＋ handler). */
+.sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  transform: translateY(100%);
+  pointer-events: none;
+  outline: none;
+}
+
+.sheet.open {
+  transform: none;
+  pointer-events: auto;
+}
+
+.sheet-header {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: calc(env(safe-area-inset-top) + 4px) max(8px, env(safe-area-inset-right)) 4px max(8px, env(safe-area-inset-left));
+  background: var(--card);
+  border-bottom: 1px solid var(--line);
+}
+
+.sheet-title {
+  font-weight: 700;
+}
+
+.sheet-close {
+  width: 48px;
+  height: 48px;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 1.25rem;
+}
+
+.sheet-save {
+  min-width: 88px;
+  min-height: 44px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--teal);
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+}
+
+.sheet-body {
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 12px max(16px, env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+}
+
+.seg {
+  display: flex;
+  border: 1px solid var(--teal);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.seg-btn {
+  flex: 1;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  background: #fff;
+  color: var(--teal);
+  font: inherit;
+  font-weight: 600;
+}
+
+.seg-btn[aria-pressed='true'] {
+  background: var(--teal);
+  color: #fff;
+}
+
+.cat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.cat-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 2px;
+  min-height: 60px;
+  padding: 6px 2px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+  color: inherit;
+  font: inherit;
+}
+
+.cat-btn[aria-pressed='true'] {
+  border-color: var(--teal);
+  box-shadow: inset 0 0 0 2px var(--teal);
+  background: #e6f4f2;
+}
+
+.cat-icon {
+  font-size: 1.5rem;
+  line-height: 1.1;
+}
+
+.cat-name {
+  font-size: 0.7rem;
+  line-height: 1.2;
+  text-align: center;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.amount-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.amount-field {
+  flex: 1;
+  min-width: 0;
+}
+
+.currency-seg {
+  flex: none;
+  width: 140px;
+}
+
+.field {
+  display: block;
+  margin-top: 12px;
+}
+
+.field-label {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+/* 16px+ so iOS does not zoom the page on focus */
+.amount-input,
+.text-input {
+  width: 100%;
+  min-height: 48px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--fg);
+  font: inherit;
+  font-size: 1rem;
+}
+
+.amount-input {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.date-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.date-row .text-input {
+  flex: none;
+  width: auto;
+}
+
+.date-text {
+  font-weight: 600;
+}
+
+.field-error {
+  margin: 6px 0 0;
+  color: var(--expense);
+  font-size: 0.9rem;
+}
+
+.btn-danger-outline,
+.btn-danger,
+.btn-plain {
+  min-height: 48px;
+  border-radius: 10px;
+  font: inherit;
+  font-weight: 700;
+}
+
+.btn-danger-outline {
+  width: 100%;
+  margin-top: 24px;
+  border: 1px solid var(--expense);
+  background: #fff;
+  color: var(--expense);
+}
+
+.confirm-box {
+  margin-top: 24px;
+  padding: 12px;
+  border: 1px solid var(--expense);
+  border-radius: 10px;
+  background: #fff5f5;
+}
+
+.confirm-box p {
+  margin: 0 0 12px;
+  font-weight: 600;
+}
+
+.confirm-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.confirm-actions button {
+  flex: 1;
+}
+
+.btn-danger {
+  border: 0;
+  background: var(--expense);
+  color: #fff;
+}
+
+.btn-plain {
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--fg);
+}

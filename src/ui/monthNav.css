@@ -1,0 +1,27 @@
+.month-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.month-label {
+  flex: 1;
+  margin: 0;
+  text-align: center;
+  font-size: 1.25rem;
+}
+
+.month-arrow {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--teal);
+  font: inherit;
+  font-size: 1.75rem;
+  line-height: 1;
+}

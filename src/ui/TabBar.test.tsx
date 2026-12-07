@@ -35,7 +35,8 @@ describe('App navigation', () => {
   it('opens on Entries and switches screens with the tab bar (hash route)', () => {
     render(<App />)
     expect(screen.getByRole('tab', { name: 'รายการ' }).getAttribute('aria-selected')).toBe('true')
-    expect(screen.getByRole('heading', { name: 'รายการ' })).toBeTruthy()
+    // Entries screen (Task 3): Month header + floating ＋ button
+    expect(screen.getByRole('button', { name: 'เพิ่มรายการ' })).toBeTruthy()
 
     fireEvent.click(screen.getByRole('tab', { name: 'สรุป' }))
     expect(window.location.hash).toBe('#/summary')
