@@ -26,4 +26,5 @@
 | 7 | Task 4 mew-reviewer | PASS, 0 blocking, 6 advisory (A1: SummaryScreen mixed-currency test misses headline figures — Playwright covers; empty-state flash; bar values hover-only; src/db/summary.ts outside stated ownership). Merged. |
 - Ruling: Task 5 allows hiding\/deleting the last visible Category of a kind — owner can unhide; spec silent — cost if wrong: Entry form shows no Category until unhidden.
 - Ruling: new Category requires an explicit icon choice — spec silent — cost if wrong: one extra tap.
-| 8 | Task 5 mew-reviewer | running |
+| 8 | Task 5 mew-reviewer | PASS, 0 blocking, 6 advisory (unhide/move lack error handling CategorySection.tsx:74; no name-length limit; duplicate vs hidden Category message; unsaved row edits dropped). Merged. |
+| — | Merged main (Tasks 1,3,4,5): npm ci 0, build 0, vitest 188 passed \/ 7 skipped (TZ-guarded). Checkpoint: 8 subagent runs used of 26. Task 6 waits on Task 2 (owner). | |
