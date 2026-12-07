@@ -28,3 +28,6 @@
 - Ruling: new Category requires an explicit icon choice — spec silent — cost if wrong: one extra tap.
 | 8 | Task 5 mew-reviewer | PASS, 0 blocking, 6 advisory (unhide/move lack error handling CategorySection.tsx:74; no name-length limit; duplicate vs hidden Category message; unsaved row edits dropped). Merged. |
 | — | Merged main (Tasks 1,3,4,5): npm ci 0, build 0, vitest 188 passed \/ 7 skipped (TZ-guarded). Checkpoint: 8 subagent runs used of 26. Task 6 waits on Task 2 (owner). | |
+- Ruling: Task 2 token check uses the token-shaped pattern `github_pat_[A-Za-z0-9_]{20,}` — the plan's literal `grep -c github_pat_` matches its own text (2 hits, both in the plan) — cost if wrong: none; real-token check = 0 in history, config, tree.
+- Note: enabling Pages via API with a fine-grained token needs Administration:write (403 without it); owner set Source = GitHub Actions in repo settings instead.
+| T2 | Task 2 (session inline): pushed main b6f9da7 to pearyoxy/monthly-ledger; deploy run 47856139825 success; https://pearyoxy.github.io/monthly-ledger/ 200; manifest start_url/scope /monthly-ledger/, standalone; sw.js 200 | awaiting owner device probe |
