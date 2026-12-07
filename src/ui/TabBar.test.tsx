@@ -40,7 +40,8 @@ describe('App navigation', () => {
 
     fireEvent.click(screen.getByRole('tab', { name: 'สรุป' }))
     expect(window.location.hash).toBe('#/summary')
-    expect(screen.getByRole('heading', { name: 'สรุป' })).toBeTruthy()
+    // Summary screen (Task 4): the placeholder heading is gone; assert its Currency toggle
+    expect(screen.getByRole('group', { name: 'สกุลเงิน' })).toBeTruthy()
 
     fireEvent.click(screen.getByRole('tab', { name: 'ตั้งค่า' }))
     expect(window.location.hash).toBe('#/settings')
