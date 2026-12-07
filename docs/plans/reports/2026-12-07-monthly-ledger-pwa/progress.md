@@ -20,7 +20,10 @@
 | 4 | Task 3 mew-reviewer | PASS, 0 blocking, 10 advisory (F1 tooLarge error text mentions thousands separators EntryForm.tsx:12-13; F2 openNew before live queries resolve → EUR default/empty grid; F5 background not inert under sheet) — for Tier 2 / Task 7 fix dispatch. Merged. |
 | — | Checkpoint after wave 2: 4 subagent runs used of 26 | |
 | 5 | Task 4 mew-worker (ba3426c) | DONE — build/test/tz/e2e exit 0; touched TabBar.test.tsx assertion; screenshot committed |
-| 6 | Task 5 mew-worker dispatched (worktree) | running |
+| 6 | Task 5 mew-worker (6060ec8) | DONE_WITH_CONCERNS — build/test/tz/e2e exit 0; no shared files; past-Summary check deferred to post-merge |
 - Ruling: Task 5 name uniqueness compares trimmed, case-insensitive; empty names rejected — 'unique' is otherwise unspecified — cost if wrong: owner can't have 'Food'/'food' both; negligible.
 - Ruling: Task 4 empty state replaces figures, donut and 6-Month bars when the selected Month has no Entries in that Currency — literal spec — cost if wrong: owner loses bar history on an empty Month; revisit at Task 7.
 | 7 | Task 4 mew-reviewer | running |
+- Ruling: Task 5 allows hiding\/deleting the last visible Category of a kind — owner can unhide; spec silent — cost if wrong: Entry form shows no Category until unhidden.
+- Ruling: new Category requires an explicit icon choice — spec silent — cost if wrong: one extra tap.
+| 8 | Task 5 mew-reviewer | running |
