@@ -21,3 +21,4 @@
 | — | Checkpoint after wave 2: 4 subagent runs used of 26 | |
 | 5 | Task 4 mew-worker dispatched (worktree) | running |
 | 6 | Task 5 mew-worker dispatched (worktree) | running |
+- Ruling: Task 5 name uniqueness compares trimmed, case-insensitive; empty names rejected — 'unique' is otherwise unspecified — cost if wrong: owner can't have 'Food'/'food' both; negligible.
