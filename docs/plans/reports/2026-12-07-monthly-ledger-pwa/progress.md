@@ -23,7 +23,7 @@
 | 6 | Task 5 mew-worker (6060ec8) | DONE_WITH_CONCERNS — build/test/tz/e2e exit 0; no shared files; past-Summary check deferred to post-merge |
 - Ruling: Task 5 name uniqueness compares trimmed, case-insensitive; empty names rejected — 'unique' is otherwise unspecified — cost if wrong: owner can't have 'Food'/'food' both; negligible.
 - Ruling: Task 4 empty state replaces figures, donut and 6-Month bars when the selected Month has no Entries in that Currency — literal spec — cost if wrong: owner loses bar history on an empty Month; revisit at Task 7.
-| 7 | Task 4 mew-reviewer | running |
+| 7 | Task 4 mew-reviewer | PASS, 0 blocking, 6 advisory (A1: SummaryScreen mixed-currency test misses headline figures — Playwright covers; empty-state flash; bar values hover-only; src/db/summary.ts outside stated ownership). Merged. |
 - Ruling: Task 5 allows hiding\/deleting the last visible Category of a kind — owner can unhide; spec silent — cost if wrong: Entry form shows no Category until unhidden.
 - Ruling: new Category requires an explicit icon choice — spec silent — cost if wrong: one extra tap.
 | 8 | Task 5 mew-reviewer | running |
