@@ -17,4 +17,7 @@
 | 3 | Task 3 mew-worker (d7b3db1) | DONE_WITH_CONCERNS — build/test/test:tz/e2e exit 0; flags: keypad layout only Chromium-checked, Save in sheet header, Thai copy for owner review |
 - Ruling: Task 3 `lastCurrency` also updates on saving an edit — "most recently saved Entry" covers edits — cost if wrong: default currency flips after editing an old Entry; trivial to change.
 - Ruling: Saving an Entry dated in another Month does not auto-navigate — not in spec — cost if wrong: minor UX, revisit in Task 7 walkthrough.
-| 4 | Task 3 mew-reviewer | running |
+| 4 | Task 3 mew-reviewer | PASS, 0 blocking, 10 advisory (F1 tooLarge error text mentions thousands separators EntryForm.tsx:12-13; F2 openNew before live queries resolve → EUR default/empty grid; F5 background not inert under sheet) — for Tier 2 / Task 7 fix dispatch. Merged. |
+| — | Checkpoint after wave 2: 4 subagent runs used of 26 | |
+| 5 | Task 4 mew-worker dispatched (worktree) | running |
+| 6 | Task 5 mew-worker dispatched (worktree) | running |
