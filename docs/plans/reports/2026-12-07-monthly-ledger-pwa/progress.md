@@ -14,4 +14,7 @@
 | 1 | Task 1 mew-worker (worktree, 559bc7b) | DONE_WITH_CONCERNS — build/test/e2e/checks exit 0; flags: meta.persistRequested added, Thai copy needs owner review, npm audit 4 moderate dev-only |
 | 2 | Task 1 mew-reviewer | PASS, 0 blocking, 12 advisory (A3: meta.persistRequested + meta.id must be excluded from Backup/Restore — carry into Task 6 dispatch). Merged to main. |
 | — | Checkpoint after wave 1: 2 subagent runs used of 26 | |
-| 3 | Task 3 mew-worker dispatched (worktree) | running |
+| 3 | Task 3 mew-worker (d7b3db1) | DONE_WITH_CONCERNS — build/test/test:tz/e2e exit 0; flags: keypad layout only Chromium-checked, Save in sheet header, Thai copy for owner review |
+- Ruling: Task 3 `lastCurrency` also updates on saving an edit — "most recently saved Entry" covers edits — cost if wrong: default currency flips after editing an old Entry; trivial to change.
+- Ruling: Saving an Entry dated in another Month does not auto-navigate — not in spec — cost if wrong: minor UX, revisit in Task 7 walkthrough.
+| 4 | Task 3 mew-reviewer | running |
