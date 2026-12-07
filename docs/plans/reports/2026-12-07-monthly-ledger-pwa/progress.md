@@ -11,3 +11,5 @@
 ## Runs
 | # | Run | Result |
 |---|-----|--------|
+| 1 | Task 1 mew-worker (worktree, 559bc7b) | DONE_WITH_CONCERNS — build/test/e2e/checks exit 0; flags: meta.persistRequested added, Thai copy needs owner review, npm audit 4 moderate dev-only |
+| 2 | Task 1 mew-reviewer | running |
