@@ -1,0 +1,13 @@
+# Progress ledger — docs/plans/2026-12-07-monthly-ledger-pwa.md
+
+- Profile: standard | Risk: medium (Task 6 gated high) | Fix rounds/task: 2 | Max subagent runs: 26
+- Usage baseline: not exposed by harness; subagent runs counted below.
+- Setup: git init, initial commit 3d57cd4 (docs only).
+
+## Rulings
+- Ruling: Task 1 `grep -rE "https?://" dist/` — URL string literals inside bundled library code that are never requested (React error-decoder links, SVG/XML namespace URIs like http://www.w3.org/2000/svg, manifest `id`) are acceptable; worker lists every match with a justification — the criterion's intent is "no runtime third-party requests" — cost if wrong: an unnoticed request, caught by Task 7 dev-tools network check.
+- Ruling: Implementers run in Agent worktrees; session merges each reviewed branch into `main` with a fast-forward or merge commit — keeps `main` reviewed-only — cost if wrong: merge conflicts between wave-3 tasks (4/5/6 own disjoint files per Architecture).
+
+## Runs
+| # | Run | Result |
+|---|-----|--------|
