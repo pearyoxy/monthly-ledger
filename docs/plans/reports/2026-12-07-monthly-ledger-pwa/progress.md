@@ -12,4 +12,5 @@
 | # | Run | Result |
 |---|-----|--------|
 | 1 | Task 1 mew-worker (worktree, 559bc7b) | DONE_WITH_CONCERNS — build/test/e2e/checks exit 0; flags: meta.persistRequested added, Thai copy needs owner review, npm audit 4 moderate dev-only |
-| 2 | Task 1 mew-reviewer | running |
+| 2 | Task 1 mew-reviewer | PASS, 0 blocking, 12 advisory (A3: meta.persistRequested + meta.id must be excluded from Backup/Restore — carry into Task 6 dispatch). Merged to main. |
+| — | Checkpoint after wave 1: 2 subagent runs used of 26 | |
