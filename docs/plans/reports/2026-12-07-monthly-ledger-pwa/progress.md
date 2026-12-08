@@ -38,4 +38,7 @@
 - Ruling: advisory fixes folded into one combined fix dispatch after whole-branch + security review: Task 5 e2e flake (required for a green final suite), F1 tooLarge copy (EntryForm.tsx:12-13), reject Backup with empty `categories` — cost if wrong: one extra worker run.
 | — | Checkpoint after wave 3: 10 subagent runs used of 26 | |
 | 11 | Whole-branch review (mew-reviewer, opus) | PASS, 0 blocking, 9 advisory; e2e 11/12 (known Task 5 flake). Top W1: tabs fix current Month at mount — resume across midnight (2026-12-31→2027-01-01) leaves stale Month; fold into combined fix. |
-| 12 | Security review (mew-reviewer, opus) | running |
+| 12 | Security review (mew-reviewer, opus) | PASS, 0 blocking, 9 advisory; npm audit --omit=dev 0; test 315 passed. Top: S1 huge exportedAt blanks screen (backup.ts:93 → DataSection.tsx:97); S2 CSV formula injection (csv.ts:30); S3 keychain token — checked: only github.com keychain entry dated 2026-11-12 (pre-existing); Task 2 push used `-c credential.helper=` + extraHeader, so the token was never stored. |
+- Ruling: CSV cells starting with `=`, `+`, `-`, `@`, tab or CR get a leading `'` (OWASP) — security hardening; visible apostrophe on such notes is acceptable for a view-only export — cost if wrong: cosmetic apostrophe.
+- Ruling: combined fix dispatch (mew-worker): Task 5 e2e flake; F1 copy; reject empty `categories`; W1 Month follows date change on resume; S1 timestamp bounds + top-level error boundary; S2 CSV neutralisation. F2 (openNew before live queries resolve) parked — sub-second window after launch.
+| 13 | Combined fix dispatch (mew-worker, worktree) | running |
