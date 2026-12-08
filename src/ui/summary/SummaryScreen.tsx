@@ -4,18 +4,19 @@ import { listCategories } from '../../db/categories'
 import { getMeta } from '../../db/meta'
 import { listEntriesForWindow } from '../../db/summary'
 import type { Currency } from '../../db/schema'
-import { addMonths, currentMonth, monthOf } from '../../domain/dates'
+import { addMonths, monthOf } from '../../domain/dates'
 import { formatMoney } from '../../domain/money'
 import { SERIES_MONTHS, expenseBreakdown, monthSeries } from '../../domain/summary'
 import { CURRENCIES, totalsForCurrency } from '../../domain/totals'
 import { MonthNav } from '../MonthNav'
+import { useCurrentMonth } from '../useCurrentMonth'
 import { useHorizontalSwipe } from '../swipe'
 import { BarChart, EXPENSE_COLOR, INCOME_COLOR } from './BarChart'
 import { DonutChart, sliceColor } from './DonutChart'
 import './summary.css'
 
 export function SummaryScreen() {
-  const [month, setMonth] = useState(() => currentMonth())
+  const [month, setMonth] = useCurrentMonth()
   const [chosen, setChosen] = useState<Currency | null>(null)
 
   const entries = useLiveQuery(() => listEntriesForWindow(month, SERIES_MONTHS), [month])

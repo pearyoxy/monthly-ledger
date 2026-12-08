@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { addEntry } from '../../db/entries'
@@ -41,6 +41,38 @@ beforeEach(async () => {
 
 afterEach(() => {
   vi.useRealTimers()
+})
+
+describe('SummaryScreen across midnight', () => {
+  afterEach(() => {
+    Reflect.deleteProperty(document, 'visibilityState')
+  })
+
+  function resumeApp() {
+    Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => 'visible' })
+    act(() => {
+      document.dispatchEvent(new Event('visibilitychange'))
+    })
+  }
+
+  it('moves to the new current Month when resumed after midnight into a new Month', async () => {
+    vi.setSystemTime(new Date(2026, 11, 31, 23, 50))
+    render(<SummaryScreen />)
+    expect(await screen.findByRole('heading', { name: 'ธันวาคม 2026' })).toBeTruthy()
+    vi.setSystemTime(new Date(2027, 0, 1, 0, 10))
+    resumeApp()
+    expect(await screen.findByRole('heading', { name: 'มกราคม 2027' })).toBeTruthy()
+  })
+
+  it('does not move if the owner had navigated to another Month', async () => {
+    vi.setSystemTime(new Date(2026, 11, 31, 23, 50))
+    const user = userEvent.setup()
+    render(<SummaryScreen />)
+    await user.click(await screen.findByRole('button', { name: 'เดือนก่อนหน้า' }))
+    vi.setSystemTime(new Date(2027, 0, 1, 0, 10))
+    resumeApp()
+    expect(screen.getByRole('heading', { name: 'พฤศจิกายน 2026' })).toBeTruthy()
+  })
 })
 
 describe('SummaryScreen', () => {

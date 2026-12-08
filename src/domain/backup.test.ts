@@ -84,7 +84,8 @@ function parseObj(obj: unknown) {
 function expectRejected(text: string, code: BackupErrorCode) {
   const r = parseBackup(text)
   expect(r.ok).toBe(false)
-  if (!r.ok) expect(r.code).toBe(code)
+  if (r.ok) throw new Error('unexpectedly accepted')
+  expect(r.code).toBe(code)
   return r
 }
 
