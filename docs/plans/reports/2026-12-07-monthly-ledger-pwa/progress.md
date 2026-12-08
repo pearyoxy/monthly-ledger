@@ -42,4 +42,4 @@
 - Ruling: CSV cells starting with `=`, `+`, `-`, `@`, tab or CR get a leading `'` (OWASP) — security hardening; visible apostrophe on such notes is acceptable for a view-only export — cost if wrong: cosmetic apostrophe.
 - Ruling: combined fix dispatch (mew-worker): Task 5 e2e flake; F1 copy; reject empty `categories`; W1 Month follows date change on resume; S1 timestamp bounds + top-level error boundary; S2 CSV neutralisation. F2 (openNew before live queries resolve) parked — sub-second window after launch.
 | 13 | Combined fix dispatch (mew-worker, db73ff4) | DONE — all 6 fixes; build/test/tz/e2e 12/12/checks exit 0; flaky spec 30/30 |
-| 14 | Fix round 1 scoped re-review (mew-reviewer) | running |
+| 14 | Fix round 1 scoped re-review (mew-reviewer) | PASS, 0 blocking, 5 advisory (top: Backup from a phone clock >1 day ahead rejected with generic message). Merged. |
