@@ -178,6 +178,27 @@ describe('Entry form: add', () => {
     expect(document.activeElement).toBe(amount)
   })
 
+  it('an amount that is too large says so (and does not mention thousands separators)', async () => {
+    const user = await renderScreen()
+    await user.click(screen.getByRole('button', { name: 'เพิ่มรายการ' }))
+    await user.keyboard('99999999999999999')
+    await user.click(sheet().getByRole('button', { name: 'อาหาร' }))
+    await user.click(sheet().getByRole('button', { name: 'บันทึก' }))
+    const alert = await sheet().findByRole('alert')
+    expect(alert.textContent).toBe('จำนวนเงินมากเกินไป')
+    expect(await db.entries.count()).toBe(0)
+  })
+
+  it('an amount with a thousands separator still gets the thousands-separator message', async () => {
+    const user = await renderScreen()
+    await user.click(screen.getByRole('button', { name: 'เพิ่มรายการ' }))
+    await user.keyboard('1.234.5')
+    await user.click(sheet().getByRole('button', { name: 'อาหาร' }))
+    await user.click(sheet().getByRole('button', { name: 'บันทึก' }))
+    const alert = await sheet().findByRole('alert')
+    expect(alert.textContent).toBe('จำนวนเงินไม่ถูกต้อง ไม่ต้องใส่ตัวคั่นหลักพัน')
+  })
+
   it('records an Expense with 3 actions after ＋: amount, Category, Save', async () => {
     const user = await renderScreen()
     await user.click(screen.getByRole('button', { name: 'เพิ่มรายการ' }))

@@ -10,7 +10,7 @@ const AMOUNT_MESSAGE: Record<AmountError, string> = {
   nonPositive: 'จำนวนเงินต้องมากกว่า 0',
   decimals: 'ทศนิยมไม่เกิน 2 ตำแหน่ง',
   format: 'จำนวนเงินไม่ถูกต้อง ไม่ต้องใส่ตัวคั่นหลักพัน',
-  tooLarge: 'จำนวนเงินไม่ถูกต้อง ไม่ต้องใส่ตัวคั่นหลักพัน',
+  tooLarge: 'จำนวนเงินมากเกินไป',
 }
 
 const KINDS: ReadonlyArray<{ kind: Kind; label: string }> = [
