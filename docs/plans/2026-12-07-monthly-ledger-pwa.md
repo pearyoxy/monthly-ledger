@@ -170,21 +170,21 @@ Task 6's dispatch must use Task 6's section as rewritten by Task 2. Task 2 is in
 
 ## Acceptance Criteria
 
-- [ ] App installs from Safari to the iPhone 13 Home Screen and opens full-screen with its own icon and Thai name
-- [ ] Opened in a Safari tab instead, the app shows the Thai "add to Home Screen" notice
-- [ ] With airplane mode on, the installed app opens, records an Entry, and shows the Summary
-- [ ] An Expense can be recorded with 3 actions (amount → Category → Save)
-- [ ] Entries can be edited and deleted; Month totals update immediately
-- [ ] Entries tab shows the current Month by default, with Income / Expense / balance per Currency, and navigates to previous/next Months
-- [ ] Summary tab shows, per selected Currency, the Expense-by-Category donut and the 6-Month Income-vs-Expense bars; no figure ever mixes EUR and THB
-- [ ] All UI text is Thai; years are shown in ค.ศ.; amounts show as `€1,234.56` / `฿1,234.56`
-- [ ] Default Categories match the agreed list; Categories can be added, renamed, re-iconed, reordered, hidden/deleted per the rule
-- [ ] Backup saves a file to the Files app / iCloud Drive from the installed app; Restore from that file on the same phone reproduces all data exactly
-- [ ] An invalid Restore file is rejected and leaves data untouched
-- [ ] CSV Export opens in Excel/Numbers with Thai text intact
-- [ ] Backup reminder appears after 30 days without a Backup and disappears after one
-- [ ] No network request is made at runtime other than the app's own files (checked in browser dev tools)
-- [ ] All automated tests pass; live at the GitHub Pages URL by **2026-12-24**
+- [x] App installs from Safari to the iPhone 13 Home Screen and opens full-screen with its own icon and Thai name
+- [x] Opened in a Safari tab instead, the app shows the Thai "add to Home Screen" notice
+- [x] With airplane mode on, the installed app opens, records an Entry, and shows the Summary
+- [x] An Expense can be recorded with 3 actions (amount → Category → Save)
+- [x] Entries can be edited and deleted; Month totals update immediately
+- [x] Entries tab shows the current Month by default, with Income / Expense / balance per Currency, and navigates to previous/next Months
+- [x] Summary tab shows, per selected Currency, the Expense-by-Category donut and the 6-Month Income-vs-Expense bars; no figure ever mixes EUR and THB
+- [x] All UI text is Thai; years are shown in ค.ศ.; amounts show as `€1,234.56` / `฿1,234.56`
+- [x] Default Categories match the agreed list; Categories can be added, renamed, re-iconed, reordered, hidden/deleted per the rule
+- [x] Backup saves a file to the Files app / iCloud Drive from the installed app; Restore from that file on the same phone reproduces all data exactly
+- [x] An invalid Restore file is rejected and leaves data untouched
+- [x] CSV Export opens in Excel/Numbers with Thai text intact
+- [x] Backup reminder appears after 30 days without a Backup and disappears after one
+- [x] No network request is made at runtime other than the app's own files (checked in browser dev tools)
+- [x] All automated tests pass; live at the GitHub Pages URL by **2026-12-24**
 
 ## Out of scope
 
@@ -197,4 +197,4 @@ Task 6's dispatch must use Task 6's section as rewritten by Task 2. Task 2 is in
 - Importing past data — app starts empty on 2027-01-01.
 
 ## Status
-interviewed 2026-12-07 | approved: 2026-12-07 | executed: - | delivered: -
+interviewed 2026-12-07 | approved: 2026-12-07 | executed: 2026-12-08 | delivered: 2026-12-08 — live at https://pearyoxy.github.io/monthly-ledger/ (commit 3e75267); owner accepted all on-device checks 1–12 on iPhone 13
