@@ -37,5 +37,5 @@
 - Ruling: Security review uses the adapter fallback (mew-reviewer, model opus, security brief over the whole app) instead of the `security-review` skill — all work is on `main`, so the skill's "pending changes" view would miss Tasks 1–5 — cost if wrong: none extra; same reviewer class.
 - Ruling: advisory fixes folded into one combined fix dispatch after whole-branch + security review: Task 5 e2e flake (required for a green final suite), F1 tooLarge copy (EntryForm.tsx:12-13), reject Backup with empty `categories` — cost if wrong: one extra worker run.
 | — | Checkpoint after wave 3: 10 subagent runs used of 26 | |
-| 11 | Whole-branch review (mew-reviewer, opus) | running |
+| 11 | Whole-branch review (mew-reviewer, opus) | PASS, 0 blocking, 9 advisory; e2e 11/12 (known Task 5 flake). Top W1: tabs fix current Month at mount — resume across midnight (2026-12-31→2027-01-01) leaves stale Month; fold into combined fix. |
 | 12 | Security review (mew-reviewer, opus) | running |
