@@ -33,4 +33,9 @@
 | T2 | Task 2 (session inline): pushed main b6f9da7 to pearyoxy/monthly-ledger; deploy run 47856139825 success; https://pearyoxy.github.io/monthly-ledger/ 200; manifest start_url/scope /monthly-ledger/, standalone; sw.js 200 | DONE — probe recorded in plan; install, standalone, airplane mode, persisted=true, share→Files resolves, picker works; token absent (history/config/tree = 0) |
 - Ruling: Restore picker has no `accept` attribute — probe proved the unfiltered path; a filter could grey out the .json on iOS — cost if wrong: one extra tap (Choose File) for the owner.
 | 9 | Task 6 mew-worker-heavy (3822662) | DONE_WITH_CONCERNS — build/test/tz/e2e 12/12 exit 0; ProbeSection gone; touched EntriesScreen (+2), SettingsScreen, 2 test assertions; flags pre-existing flaky Task 5 e2e (7/20 fails, reload before rename saved) |
-| 10 | Task 6 mew-reviewer | running |
+| 10 | Task 6 mew-reviewer | PASS, 0 blocking, 9 advisory (top: Backup with categories: [] accepted, no re-seed — backup.ts:30). Confirms Task 5 e2e flake (5/20) and worker fix (30/30). Merged. |
+- Ruling: Security review uses the adapter fallback (mew-reviewer, model opus, security brief over the whole app) instead of the `security-review` skill — all work is on `main`, so the skill's "pending changes" view would miss Tasks 1–5 — cost if wrong: none extra; same reviewer class.
+- Ruling: advisory fixes folded into one combined fix dispatch after whole-branch + security review: Task 5 e2e flake (required for a green final suite), F1 tooLarge copy (EntryForm.tsx:12-13), reject Backup with empty `categories` — cost if wrong: one extra worker run.
+| — | Checkpoint after wave 3: 10 subagent runs used of 26 | |
+| 11 | Whole-branch review (mew-reviewer, opus) | running |
+| 12 | Security review (mew-reviewer, opus) | running |
