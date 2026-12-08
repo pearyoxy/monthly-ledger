@@ -144,10 +144,11 @@ Session pushes `main` (token via secret card), confirms the Pages deploy, then w
 
 Recorded 2026-12-08, owner's iPhone 13, app opened from the Home Screen icon (standalone, full-screen). Deployed build `https://pearyoxy.github.io/monthly-ledger/`.
 
-- **Install / standalone:** installs from Safari, opens full-screen with the teal ฿€ icon. Home Screen label showed "Monthly-led…" although the page has `apple-mobile-web-app-title` = "รายรับจ่าย" — pending owner answer (see below).
+- **Install / standalone:** installs from Safari, opens full-screen with the teal ฿€ icon. Home Screen label "Monthly-led…" was typed by the owner in the Add to Home Screen dialog (not a defect; the page sets `apple-mobile-web-app-title` = "รายรับจ่าย").
 - **Offline:** airplane mode → app swiped closed → reopened from icon: opens and works.
 - **Storage:** `persist()` / `persisted()` = **true**.
 - **Share with files** (`navigator.share({ files: [File(application/json)], title })`): share sheet opens; **Save to Files → iCloud Drive works**, file keeps the `.json` name (`monthly-ledger-probe.json`, 119 B); sharing to LINE also works. Passing `title` made LINE post an extra text message with the file name — omit `title`/`text` for Backup.
+- **`canShare({files})`:** `application/json` **true**, `text/plain` **true**. After Save to Files the `share()` promise **resolves** ("share resolved") — so `lastBackupAt` can be set on resolve.
 - **`<a download>` Blob:** does not save directly; iOS opens a full-screen preview of the JSON with a share button (from there the owner can still save to Files). Workable fallback only.
 - **`<input type="file">` (no `accept`):** iOS shows a menu Photo Library / Take Photo / **Choose File**; Choose File → iCloud Drive → the `.json` file is selectable and the app shows the correct name and size (119 bytes). Still works after switching to another app and back.
 - **Files app:** tapping the `.json` file in Files only previews it (a web app cannot be a file handler) — expected; Restore always starts from the in-app button.
