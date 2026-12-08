@@ -40,7 +40,7 @@ test('loads, installs the service worker, and still renders offline', async ({ p
 
   // Offline, the Settings screen (storage-backed) still works and DB is seeded.
   await page.getByRole('tab', { name: 'ตั้งค่า' }).click()
-  await expect(page.getByRole('heading', { name: 'ทดสอบไฟล์' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'ข้อมูล', exact: true })).toBeVisible()
   const dbs = await page.evaluate(async () => (await indexedDB.databases()).map((d) => d.name))
   expect(dbs).toContain('monthly-ledger')
 

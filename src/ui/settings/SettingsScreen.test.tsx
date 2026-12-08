@@ -4,11 +4,12 @@ import { db, seedIfFirstLaunch } from '../../db/schema'
 import { SettingsScreen } from './SettingsScreen'
 
 describe('SettingsScreen', () => {
-  it('composes the storage status and probe sections, and shows persistence from meta', async () => {
+  it('composes the storage status and data sections (no file probe), and shows persistence from meta', async () => {
     await seedIfFirstLaunch(db)
     await db.meta.toCollection().modify({ persisted: true })
     render(<SettingsScreen />)
-    expect(screen.getByRole('heading', { name: 'ทดสอบไฟล์' })).toBeTruthy()
+    expect(screen.getByRole('heading', { name: 'ข้อมูล' })).toBeTruthy()
+    expect(screen.queryByRole('heading', { name: 'ทดสอบไฟล์' })).toBeNull()
     await waitFor(() => expect(screen.getByTestId('storage-status').textContent).toContain('ถาวร'))
     expect(screen.getByTestId('storage-status').textContent).not.toContain('ไม่ถาวร')
   })
