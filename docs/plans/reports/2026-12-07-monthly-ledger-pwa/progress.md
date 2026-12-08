@@ -45,3 +45,4 @@
 | 14 | Fix round 1 scoped re-review (mew-reviewer) | PASS, 0 blocking, 5 advisory (top: Backup from a phone clock >1 day ahead rejected with generic message). Merged. |
 | FV | Final verification on main ee4df20 (once): npm ci 0; build 0; test 0 (175 passed, 3 skipped TZ-guarded); test:tz 0; check:urls 0; check:precache 0; e2e 0 (12 passed); npm audit --omit=dev 0 vulns | green |
 | — | Checkpoint before final gate: 14 subagent runs used of 26 | |
+| T7 | Task 7: pushed main 3e75267; deploy polling | running |
