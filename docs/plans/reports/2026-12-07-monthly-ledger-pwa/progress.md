@@ -32,4 +32,5 @@
 - Note: enabling Pages via API with a fine-grained token needs Administration:write (403 without it); owner set Source = GitHub Actions in repo settings instead.
 | T2 | Task 2 (session inline): pushed main b6f9da7 to pearyoxy/monthly-ledger; deploy run 47856139825 success; https://pearyoxy.github.io/monthly-ledger/ 200; manifest start_url/scope /monthly-ledger/, standalone; sw.js 200 | DONE — probe recorded in plan; install, standalone, airplane mode, persisted=true, share→Files resolves, picker works; token absent (history/config/tree = 0) |
 - Ruling: Restore picker has no `accept` attribute — probe proved the unfiltered path; a filter could grey out the .json on iOS — cost if wrong: one extra tap (Choose File) for the owner.
-| 9 | Task 6 mew-worker-heavy dispatched (worktree) | running |
+| 9 | Task 6 mew-worker-heavy (3822662) | DONE_WITH_CONCERNS — build/test/tz/e2e 12/12 exit 0; ProbeSection gone; touched EntriesScreen (+2), SettingsScreen, 2 test assertions; flags pre-existing flaky Task 5 e2e (7/20 fails, reload before rename saved) |
+| 10 | Task 6 mew-reviewer | running |
