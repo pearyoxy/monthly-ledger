@@ -31,3 +31,4 @@
 - Ruling: Task 2 token check uses the token-shaped pattern `github_pat_[A-Za-z0-9_]{20,}` — the plan's literal `grep -c github_pat_` matches its own text (2 hits, both in the plan) — cost if wrong: none; real-token check = 0 in history, config, tree.
 - Note: enabling Pages via API with a fine-grained token needs Administration:write (403 without it); owner set Source = GitHub Actions in repo settings instead.
 | T2 | Task 2 (session inline): pushed main b6f9da7 to pearyoxy/monthly-ledger; deploy run 47856139825 success; https://pearyoxy.github.io/monthly-ledger/ 200; manifest start_url/scope /monthly-ledger/, standalone; sw.js 200 | awaiting owner device probe |
+- Ruling: Restore picker has no `accept` attribute — probe proved the unfiltered path; a filter could grey out the .json on iOS — cost if wrong: one extra tap (Choose File) for the owner.

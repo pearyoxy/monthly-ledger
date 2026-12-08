@@ -126,7 +126,7 @@ List Categories grouped by kind; add (name + pick from a fixed icon set), rename
 
 ### Task 6 — Backup, Restore, CSV Export, reminder
 
-Settings section "ข้อมูล": **สำรองข้อมูล** creates a JSON Backup `{ app: "monthly-ledger", schemaVersion: 1, exportedAt, entries, categories, meta }` named `monthly-ledger-backup-YYYY-MM-DD.json` and hands it to the owner using **this mechanism (rewritten by Task 2 from the device probe): share with files first (`navigator.canShare({files})`; if `application/json` is refused, retry as `text/plain` keeping the `.json` name), `<a download>` fallback** — the share call happens inside the tap handler with the Blob built synchronously. Set `lastBackupAt` only when share resolves successfully; on the download path ask "บันทึกไฟล์สำเร็จหรือไม่?" and set it only on "ใช่". Remove `ProbeSection` and its import. Add a Thai Backup/Restore section to `README.md`. **กู้คืนข้อมูล** opens a file picker, validates the file fully, shows the confirmation dialog with Entry count, then replaces all data in one transaction. **ส่งออก CSV** produces `monthly-ledger-YYYY-MM-DD.csv` per Global Constraints the same way.
+Settings section "ข้อมูล": **สำรองข้อมูล** creates a JSON Backup `{ app: "monthly-ledger", schemaVersion: 1, exportedAt, entries, categories, meta }` named `monthly-ledger-backup-YYYY-MM-DD.json` and hands it to the owner using **this mechanism (confirmed by the Task 2 device probe — see "Device probe results"): `navigator.share({ files: [file] })` with a `File` of type `application/json` named `monthly-ledger-backup-YYYY-MM-DD.json`, with no `title` or `text` fields (they add a stray message in some targets); if `navigator.canShare({ files })` is false for `application/json`, use the same file typed `text/plain` (keep the `.json` name); only if file sharing is unsupported, fall back to `<a download>` (on iOS this opens a preview the owner can share from)** — the share call happens inside the tap handler with the Blob built synchronously. A share that rejects with `AbortError` (owner cancelled) is not an error message and does not set `lastBackupAt`. The Restore file picker is `<input type="file">` **without an `accept` attribute** (the probe proved this path; an `accept` filter risks greying out the file on iOS) — validation rejects non-Backup files instead. Exclude Task 1's extra meta fields `id` and `persistRequested` from the Backup's `meta`, and leave them untouched on Restore. Set `lastBackupAt` only when share resolves successfully; on the download path ask "บันทึกไฟล์สำเร็จหรือไม่?" and set it only on "ใช่". Remove `ProbeSection` and its import. Add a Thai Backup/Restore section to `README.md`. **กู้คืนข้อมูล** opens a file picker, validates the file fully, shows the confirmation dialog with Entry count, then replaces all data in one transaction. **ส่งออก CSV** produces `monthly-ledger-YYYY-MM-DD.csv` per Global Constraints the same way.
 
 Backup validation (all must pass, else reject): `app === "monthly-ledger"`, `schemaVersion === 1`; ids unique; every Entry has `kind` ∈ {income, expense}, `currency` ∈ {EUR, THB}, `amountMinor` a positive safe integer, `date` matching `^\d{4}-\d{2}-\d{2}$` and a real calendar date, and a `categoryId` that exists in `categories` with the same `kind`; every Category has a non-empty name and `kind` in the enum. Reminder banner on the Entries tab per Global Constraints, with a button that runs Backup. Settings also shows "สำรองล่าสุด: <date>" or "ยังไม่เคยสำรอง".
 
@@ -142,7 +142,16 @@ Session pushes `main` (token via secret card), confirms the Pages deploy, then w
 
 ## Device probe results
 
-_(filled in during Task 2)_
+Recorded 2026-12-08, owner's iPhone 13, app opened from the Home Screen icon (standalone, full-screen). Deployed build `https://pearyoxy.github.io/monthly-ledger/`.
+
+- **Install / standalone:** installs from Safari, opens full-screen with the teal ฿€ icon. Home Screen label showed "Monthly-led…" although the page has `apple-mobile-web-app-title` = "รายรับจ่าย" — pending owner answer (see below).
+- **Offline:** airplane mode → app swiped closed → reopened from icon: opens and works.
+- **Storage:** `persist()` / `persisted()` = **true**.
+- **Share with files** (`navigator.share({ files: [File(application/json)], title })`): share sheet opens; **Save to Files → iCloud Drive works**, file keeps the `.json` name (`monthly-ledger-probe.json`, 119 B); sharing to LINE also works. Passing `title` made LINE post an extra text message with the file name — omit `title`/`text` for Backup.
+- **`<a download>` Blob:** does not save directly; iOS opens a full-screen preview of the JSON with a share button (from there the owner can still save to Files). Workable fallback only.
+- **`<input type="file">` (no `accept`):** iOS shows a menu Photo Library / Take Photo / **Choose File**; Choose File → iCloud Drive → the `.json` file is selectable and the app shows the correct name and size (119 bytes). Still works after switching to another app and back.
+- **Files app:** tapping the `.json` file in Files only previews it (a web app cannot be a file handler) — expected; Restore always starts from the in-app button.
+
 
 ## Execution Directive
 
