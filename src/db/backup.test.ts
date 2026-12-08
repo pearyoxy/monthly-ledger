@@ -48,8 +48,11 @@ async function backupOf(database: LedgerDB, exportedAt: number): Promise<{ backu
   return { backup, text: serializeBackup(backup) }
 }
 
+/** The fixtures are dated early 2027, so parse as of just after them. */
+const PARSE_NOW = 1_800_001_000_000
+
 function parsed(text: string): Backup {
-  const r = parseBackup(text)
+  const r = parseBackup(text, PARSE_NOW)
   if (!r.ok) throw new Error(`unexpected reject: ${r.detail}`)
   return r.backup
 }
@@ -133,11 +136,13 @@ describe('round trip: seed -> Backup -> wipe -> Restore', () => {
     expect('lastCurrency' in (await getMeta(target))!).toBe(false)
   })
 
-  it('restoring an empty Backup leaves no Entries and no Categories', async () => {
-    const empty = createBackup({ entries: [], categories: [], meta: { firstUseAt: 3 } }, 4)
+  it('restoring a Backup without Entries leaves no Entries and exactly the file\'s Categories', async () => {
+    const snap = await readLedgerSnapshot(phone)
+    const kept = snap.categories.slice(0, 2)
+    const empty = createBackup({ entries: [], categories: kept, meta: { firstUseAt: 3 } }, 4)
     await restoreBackup(parsed(serializeBackup(empty)), phone)
     expect(await phone.entries.count()).toBe(0)
-    expect(await phone.categories.count()).toBe(0)
+    expect(byId(await phone.categories.toArray())).toEqual(byId(kept))
     expect((await getMeta(phone))!.firstUseAt).toBe(3)
   })
 })

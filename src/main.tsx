@@ -2,6 +2,7 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { App } from './App'
 import { startup } from './db/meta'
+import { ErrorBoundary } from './ui/ErrorBoundary'
 import { isStandalone } from './ui/standalone'
 import './index.css'
 
@@ -12,7 +13,9 @@ startup(isStandalone())
   .finally(() => {
     createRoot(document.getElementById('root')!).render(
       <StrictMode>
-        <App />
+        <ErrorBoundary>
+          <App />
+        </ErrorBoundary>
       </StrictMode>,
     )
   })

@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { addEntry } from '../../db/entries'
@@ -54,6 +54,49 @@ async function renderScreen() {
   await screen.findByRole('region', { name: 'รายการของเดือน' })
   return user
 }
+
+function resumeApp() {
+  Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => 'visible' })
+  act(() => {
+    document.dispatchEvent(new Event('visibilitychange'))
+  })
+}
+
+describe('Entries tab across midnight', () => {
+  afterEach(() => {
+    Reflect.deleteProperty(document, 'visibilityState')
+  })
+
+  it('moves to the new current Month when resumed on 2027-01-01 after being opened on 2026-12-31', async () => {
+    vi.setSystemTime(new Date(2026, 11, 31, 23, 50))
+    await renderScreen()
+    expect(screen.getByRole('heading', { name: 'ธันวาคม 2026' })).toBeTruthy()
+    vi.setSystemTime(new Date(2027, 0, 1, 0, 10))
+    resumeApp()
+    expect(await screen.findByRole('heading', { name: 'มกราคม 2027' })).toBeTruthy()
+  })
+
+  it('does not move if the owner had navigated to another Month', async () => {
+    vi.setSystemTime(new Date(2026, 11, 31, 23, 50))
+    const user = await renderScreen()
+    await user.click(screen.getByRole('button', { name: 'เดือนก่อนหน้า' }))
+    vi.setSystemTime(new Date(2027, 0, 1, 0, 10))
+    resumeApp()
+    expect(screen.getByRole('heading', { name: 'พฤศจิกายน 2026' })).toBeTruthy()
+  })
+
+  it('the new Entry form defaults to the date when ＋ is tapped, not when the screen mounted', async () => {
+    vi.setSystemTime(new Date(2026, 11, 31, 23, 50))
+    const user = await renderScreen()
+    vi.setSystemTime(new Date(2027, 0, 1, 0, 10)) // no visibility event at all
+    await user.click(screen.getByRole('button', { name: 'เพิ่มรายการ' }))
+    await user.keyboard('5')
+    await user.click(sheet().getByRole('button', { name: 'อาหาร' }))
+    await user.click(sheet().getByRole('button', { name: 'บันทึก' }))
+    await waitFor(async () => expect(await db.entries.count()).toBe(1))
+    expect((await db.entries.toArray())[0].date).toBe('2027-01-01')
+  })
+})
 
 describe('Entries tab', () => {
   it('opens on the current Month with a Thai Gregorian label', async () => {
@@ -176,6 +219,27 @@ describe('Entry form: add', () => {
     expect(focusedDuringClick).toBe(true)
     expect(isOpen()).toBe(true)
     expect(document.activeElement).toBe(amount)
+  })
+
+  it('an amount that is too large says so (and does not mention thousands separators)', async () => {
+    const user = await renderScreen()
+    await user.click(screen.getByRole('button', { name: 'เพิ่มรายการ' }))
+    await user.keyboard('99999999999999999')
+    await user.click(sheet().getByRole('button', { name: 'อาหาร' }))
+    await user.click(sheet().getByRole('button', { name: 'บันทึก' }))
+    const alert = await sheet().findByRole('alert')
+    expect(alert.textContent).toBe('จำนวนเงินมากเกินไป')
+    expect(await db.entries.count()).toBe(0)
+  })
+
+  it('an amount with a thousands separator still gets the thousands-separator message', async () => {
+    const user = await renderScreen()
+    await user.click(screen.getByRole('button', { name: 'เพิ่มรายการ' }))
+    await user.keyboard('1.234.5')
+    await user.click(sheet().getByRole('button', { name: 'อาหาร' }))
+    await user.click(sheet().getByRole('button', { name: 'บันทึก' }))
+    const alert = await sheet().findByRole('alert')
+    expect(alert.textContent).toBe('จำนวนเงินไม่ถูกต้อง ไม่ต้องใส่ตัวคั่นหลักพัน')
   })
 
   it('records an Expense with 3 actions after ＋: amount, Category, Save', async () => {

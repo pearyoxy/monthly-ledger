@@ -8,6 +8,8 @@
  *   amount: unsigned plain decimal with 2 places (`1234.56`), the sign is in
  *   `kind`; currency: `EUR` | `THB`; category: the Category's Thai name;
  *   note: the note or empty.
+ *   category and note starting with = + - @ tab or CR get a leading ' (formula
+ *   injection guard); the other columns are never altered.
  * - One row per Entry, all Entries, oldest date first (then createdAt).
  * - RFC 4180: CRLF line ends; a cell containing a comma, quote, CR or LF is
  *   wrapped in quotes with inner quotes doubled.
@@ -31,15 +33,29 @@ function cell(value: string): string {
   return /[",\r\n]/.test(value) ? `"${value.replace(/"/g, '""')}"` : value
 }
 
+/**
+ * Spreadsheet formula injection guard for free-text cells (category, note): a
+ * value starting with `=`, `+`, `-`, `@`, tab or CR gets a leading `'` so Excel
+ * and Numbers show it as text instead of evaluating it. Applied before quoting.
+ */
+function textCell(value: string): string {
+  return cell(/^[=+\-@\t\r]/.test(value) ? `'${value}` : value)
+}
+
 export function buildCsv(entries: readonly Entry[], categories: readonly Category[]): string {
   const names = new Map(categories.map((c) => [c.id, c.name]))
   const sorted = [...entries].sort((a, b) =>
     a.date < b.date ? -1 : a.date > b.date ? 1 : a.createdAt - b.createdAt,
   )
   const rows = sorted.map((e) =>
-    [e.date, e.kind, formatCsvAmount(e.amountMinor), e.currency, names.get(e.categoryId) ?? '', e.note ?? '']
-      .map(cell)
-      .join(','),
+    [
+      cell(e.date),
+      cell(e.kind),
+      cell(formatCsvAmount(e.amountMinor)),
+      cell(e.currency),
+      textCell(names.get(e.categoryId) ?? ''),
+      textCell(e.note ?? ''),
+    ].join(','),
   )
   return BOM + [CSV_HEADER, ...rows].map((r) => r + EOL).join('')
 }

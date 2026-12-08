@@ -312,6 +312,25 @@ describe('Restore (กู้คืนข้อมูล)', () => {
       },
       'ไฟล์สำรองเสียหายหรือข้อมูลไม่ครบ ข้อมูลเดิมไม่ถูกเปลี่ยนแปลง',
     ],
+    [
+      'a file with no Categories',
+      async () => {
+        const f = JSON.parse(await currentBackupText())
+        f.categories = []
+        f.entries = []
+        return JSON.stringify(f)
+      },
+      'ไฟล์สำรองเสียหายหรือข้อมูลไม่ครบ ข้อมูลเดิมไม่ถูกเปลี่ยนแปลง',
+    ],
+    [
+      'a crafted exportedAt that is not a valid Date',
+      async () => {
+        const f = JSON.parse(await currentBackupText())
+        f.exportedAt = Number.MAX_SAFE_INTEGER
+        return JSON.stringify(f)
+      },
+      'ไฟล์สำรองเสียหายหรือข้อมูลไม่ครบ ข้อมูลเดิมไม่ถูกเปลี่ยนแปลง',
+    ],
     ['missing arrays', async () => JSON.stringify({ app: 'monthly-ledger', schemaVersion: 1, exportedAt: 1, meta: { firstUseAt: 1 } }), 'ไฟล์สำรองเสียหายหรือข้อมูลไม่ครบ ข้อมูลเดิมไม่ถูกเปลี่ยนแปลง'],
   ]
 

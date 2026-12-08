@@ -45,6 +45,8 @@ test('add, rename and reorder persist across a reload', async ({ page }) => {
   await income.getByRole('button', { name: /ขายของ แก้ไข$/ }).click()
   await editor.getByLabel('ชื่อ').fill('ขายของออนไลน์')
   await editor.getByRole('button', { name: 'บันทึก' }).click()
+  // Wait for the persisted state before reloading, or the reload can beat the commit.
+  await expect(income.getByRole('button', { name: /ขายของออนไลน์ แก้ไข$/ })).toBeVisible()
 
   await page.reload()
   const rows = page.getByRole('region', { name: 'รายรับ' }).getByRole('button', { name: /แก้ไข$/ })

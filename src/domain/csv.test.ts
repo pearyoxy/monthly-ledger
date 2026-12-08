@@ -119,6 +119,47 @@ describe('buildCsv', () => {
   })
 })
 
+describe('buildCsv formula injection guard', () => {
+  it.each([
+    ['=', '=1+1 ซื้อของ'],
+    ['+', '+66 โทรหาแม่'],
+    ['-', '-ค่าอาหาร'],
+    ['@', '@ตลาดนัด'],
+    ['tab', '\tค่าแท็กซี่'],
+    ['CR', '\rค่าน้ำ'],
+  ])('prefixes a single quote to a note starting with %s', (_label, note) => {
+    const [, row] = readCsv(buildCsv([entry({ note })], cats))
+    expect(row).toHaveLength(6)
+    expect(row[5]).toBe("'" + note)
+  })
+
+  it.each(['=', '+', '-', '@', '\t', '\r'])('prefixes a Category name starting with %j', (ch) => {
+    const odd: Category = { id: 'c-x', kind: 'expense', name: `${ch}หมวด`, icon: '📦', hidden: false, order: 1 }
+    const [, row] = readCsv(buildCsv([entry({ categoryId: 'c-x', note: 'ปกติ' })], [odd]))
+    expect(row[4]).toBe(`'${ch}หมวด`)
+    expect(row[5]).toBe('ปกติ')
+  })
+
+  it('applies the prefix before RFC 4180 quoting', () => {
+    const csv = buildCsv([entry({ note: '=SUM(A1,A2)' })], cats)
+    expect(csv).toContain(`,"'=SUM(A1,A2)"\r\n`)
+  })
+
+  it('does not touch a note that merely contains a trigger character, or a Thai note', () => {
+    for (const note of ['ซื้อ=ของ', 'a-b', 'โทร +66', 'ก@ข', 'กาแฟ']) {
+      const [, row] = readCsv(buildCsv([entry({ note })], cats))
+      expect(row[5]).toBe(note)
+    }
+  })
+
+  it('does not alter date, kind, amount or currency (an Income is never prefixed, amounts have no sign)', () => {
+    const [, row] = readCsv(
+      buildCsv([entry({ kind: 'income', categoryId: 'c-free', amountMinor: 5, currency: 'THB', note: '=x' })], cats),
+    )
+    expect(row.slice(0, 4)).toEqual(['2027-01-15', 'income', '0.05', 'THB'])
+  })
+})
+
 describe('formatCsvAmount', () => {
   it('is a plain decimal with 2 places, no separators or currency sign', () => {
     expect(formatCsvAmount(123456)).toBe('1234.56')

@@ -91,6 +91,14 @@ const DATE_RE = /^\d{4}-\d{2}-\d{2}$/
 const isObj = (v: unknown): v is Obj => typeof v === 'object' && v !== null && !Array.isArray(v)
 const isId = (v: unknown): v is string => typeof v === 'string' && v.length > 0
 const isTimestamp = (v: unknown): v is number => Number.isSafeInteger(v) && (v as number) >= 0
+const DAY_MS = 86_400_000
+/**
+ * A timestamp that is shown on screen (`exportedAt`, meta): a safe integer that
+ * forms a valid Date and is not later than now + 1 day (clock skew allowance).
+ * Anything else would make date formatting throw and blank the screen.
+ */
+const isShownTimestamp = (v: unknown, now: number): v is number =>
+  isTimestamp(v) && v <= now + DAY_MS && !Number.isNaN(new Date(v).getTime())
 const isKind = (v: unknown): v is Kind => (KINDS as readonly unknown[]).includes(v)
 const isCurrency = (v: unknown): v is Currency => (CURRENCY_SET as readonly unknown[]).includes(v)
 
@@ -141,9 +149,11 @@ function readEntry(v: unknown, i: number, categoryKinds: Map<string, Kind>): Ent
   return entry
 }
 
-function readMeta(v: unknown): BackupMeta {
+function readMeta(v: unknown, now: number): BackupMeta {
   if (!isObj(v)) fail('meta is not an object')
-  if (!isTimestamp(v.firstUseAt)) fail('meta.firstUseAt')
+  if (!isShownTimestamp(v.firstUseAt, now)) fail('meta.firstUseAt')
+  // Not part of a Backup (exportedAt stands in for it) and never restored, but validated if present.
+  if (v.lastBackupAt !== undefined && !isShownTimestamp(v.lastBackupAt, now)) fail('meta.lastBackupAt')
   if (v.lastCurrency !== undefined && !isCurrency(v.lastCurrency)) fail('meta.lastCurrency')
   const meta: BackupMeta = { firstUseAt: v.firstUseAt }
   if (v.lastCurrency !== undefined) meta.lastCurrency = v.lastCurrency as Currency
@@ -163,7 +173,7 @@ function requireUniqueIds(items: { id: string }[], what: string) {
  * Backup is rebuilt from known fields only (unknown fields are dropped), so
  * nothing unvalidated reaches the database.
  */
-export function parseBackup(text: string): ParseBackupResult {
+export function parseBackup(text: string, now: number = Date.now()): ParseBackupResult {
   let root: unknown
   try {
     root = JSON.parse(text.charCodeAt(0) === 0xfeff ? text.slice(1) : text)
@@ -177,10 +187,12 @@ export function parseBackup(text: string): ParseBackupResult {
   }
 
   try {
-    if (!isTimestamp(root.exportedAt)) fail('exportedAt')
+    if (!isShownTimestamp(root.exportedAt, now)) fail('exportedAt')
     if (!Array.isArray(root.entries)) fail('entries is not an array')
     if (!Array.isArray(root.categories)) fail('categories is not an array')
-    const meta = readMeta(root.meta)
+    // Without Categories the app cannot record anything, and it never re-seeds them.
+    if (root.categories.length === 0) fail('categories is empty')
+    const meta = readMeta(root.meta, now)
 
     const categories = root.categories.map(readCategory)
     requireUniqueIds(categories, 'category')

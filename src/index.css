@@ -146,3 +146,9 @@ h2 {
   font-size: 1.3rem;
   line-height: 1;
 }
+
+.error-screen {
+  justify-content: center;
+  padding: 16px;
+  text-align: center;
+}

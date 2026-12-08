@@ -4,7 +4,7 @@ import { listCategories } from '../../db/categories'
 import { addEntry, deleteEntry, listEntriesForMonth, updateEntry } from '../../db/entries'
 import { getMeta } from '../../db/meta'
 import type { Category, Entry } from '../../db/schema'
-import { currentMonth, dayHeading, addMonths, todayLocal } from '../../domain/dates'
+import { dayHeading, addMonths, todayLocal } from '../../domain/dates'
 import {
   draftFromEntry,
   groupEntriesByDay,
@@ -16,6 +16,7 @@ import {
 import { formatMoney } from '../../domain/money'
 import { totalsByCurrency } from '../../domain/totals'
 import { MonthNav } from '../MonthNav'
+import { useCurrentMonth } from '../useCurrentMonth'
 import { useHorizontalSwipe } from '../swipe'
 import { BackupReminder } from '../backup/BackupReminder'
 import { EntryForm } from './EntryForm'
@@ -40,7 +41,7 @@ const CLOSED: SheetState = {
 }
 
 export function EntriesScreen() {
-  const [month, setMonth] = useState(() => currentMonth())
+  const [month, setMonth] = useCurrentMonth()
   const entries = useLiveQuery(() => listEntriesForMonth(month), [month])
   const categories = useLiveQuery(() => listCategories(), [])
   const meta = useLiveQuery(() => getMeta(), [])
