@@ -2,7 +2,6 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { getMeta } from '../../db/meta'
 import { CategorySection } from './CategorySection'
 import { DataSection } from './DataSection'
-import { ProbeSection } from './ProbeSection'
 import { StorageStatus } from './StorageStatus'
 
 /** Composes the section files only; each task owns its own section file. */
@@ -15,7 +14,6 @@ export function SettingsScreen() {
       <StorageStatus persisted={persisted} />
       <CategorySection />
       <DataSection />
-      <ProbeSection persisted={persisted} />
     </section>
   )
 }

@@ -17,6 +17,7 @@ import { formatMoney } from '../../domain/money'
 import { totalsByCurrency } from '../../domain/totals'
 import { MonthNav } from '../MonthNav'
 import { useHorizontalSwipe } from '../swipe'
+import { BackupReminder } from '../backup/BackupReminder'
 import { EntryForm } from './EntryForm'
 import './entries.css'
 
@@ -132,6 +133,7 @@ export function EntriesScreen() {
 
   return (
     <>
+      <BackupReminder />
       <section className="entries-screen" {...swipe}>
         <MonthNav month={month} onChange={setMonth} />
 

@@ -1,0 +1,79 @@
+/* Backup / Restore / CSV Export UI. Classes are prefixed bk- to avoid clashes. */
+.bk-section {
+  --bk-danger: #b91c1c;
+}
+
+.bk-reminder {
+  --bk-danger: #b91c1c;
+  background: #fff4d6;
+  border: 1px solid #e6c866;
+  border-radius: 12px;
+  padding: 10px 16px 12px;
+  margin-bottom: 12px;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+.bk-reminder p {
+  margin: 0;
+}
+
+.bk-last {
+  font-weight: 600;
+}
+
+.btn.bk-primary {
+  background: var(--teal);
+  color: #fff;
+}
+
+.btn.bk-primary:disabled,
+.bk-section .btn:disabled {
+  opacity: 0.5;
+}
+
+.bk-confirm {
+  margin-top: 12px;
+  padding: 12px;
+  border: 1px solid var(--teal);
+  border-radius: 10px;
+  background: #f0faf9;
+}
+
+.bk-confirm-danger {
+  border-color: var(--bk-danger);
+  background: #fff5f5;
+}
+
+.bk-confirm p {
+  margin: 0 0 8px;
+}
+
+.bk-question {
+  font-weight: 600;
+}
+
+.bk-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.bk-actions .btn {
+  margin-top: 0;
+}
+
+.btn.bk-danger {
+  border-color: var(--bk-danger);
+  background: var(--bk-danger);
+  color: #fff;
+}
+
+.bk-error {
+  color: var(--bk-danger);
+  font-size: 0.9rem;
+}
+
+.bk-ok {
+  color: var(--teal);
+  font-size: 0.9rem;
+}
