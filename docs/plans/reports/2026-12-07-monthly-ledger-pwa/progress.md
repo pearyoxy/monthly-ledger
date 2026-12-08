@@ -43,3 +43,5 @@
 - Ruling: combined fix dispatch (mew-worker): Task 5 e2e flake; F1 copy; reject empty `categories`; W1 Month follows date change on resume; S1 timestamp bounds + top-level error boundary; S2 CSV neutralisation. F2 (openNew before live queries resolve) parked — sub-second window after launch.
 | 13 | Combined fix dispatch (mew-worker, db73ff4) | DONE — all 6 fixes; build/test/tz/e2e 12/12/checks exit 0; flaky spec 30/30 |
 | 14 | Fix round 1 scoped re-review (mew-reviewer) | PASS, 0 blocking, 5 advisory (top: Backup from a phone clock >1 day ahead rejected with generic message). Merged. |
+| FV | Final verification on main ee4df20 (once): npm ci 0; build 0; test 0 (175 passed, 3 skipped TZ-guarded); test:tz 0; check:urls 0; check:precache 0; e2e 0 (12 passed); npm audit --omit=dev 0 vulns | green |
+| — | Checkpoint before final gate: 14 subagent runs used of 26 | |
