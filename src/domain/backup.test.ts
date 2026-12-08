@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { Category, Entry, Meta } from '../db/schema'
 import {
   BACKUP_APP,
@@ -61,6 +61,17 @@ const meta: Meta = {
 }
 
 const EXPORTED_AT = 1_800_000_009_999
+/** The fixtures are dated early 2027; pin "now" just after them so the not-in-the-future rule passes. */
+const NOW = 1_800_000_100_000
+const DAY_MS = 86_400_000
+
+beforeEach(() => {
+  vi.useFakeTimers({ toFake: ['Date'] })
+  vi.setSystemTime(NOW)
+})
+afterEach(() => {
+  vi.useRealTimers()
+})
 
 function validFile(): Record<string, unknown> {
   return JSON.parse(serializeBackup(createBackup({ entries, categories: cats, meta }, EXPORTED_AT)))
@@ -121,12 +132,18 @@ describe('parseBackup accepts', () => {
     expect(r.backup.exportedAt).toBe(EXPORTED_AT)
   })
 
-  it('empty entries and categories', () => {
+  it('empty entries (with Categories)', () => {
     const f = validFile()
     f.entries = []
-    f.categories = []
     const r = parseObj(f)
-    expect(r.ok && r.backup.entries.length === 0 && r.backup.categories.length === 0).toBe(true)
+    expect(r.ok && r.backup.entries.length === 0 && r.backup.categories.length === 3).toBe(true)
+  })
+
+  it('timestamps up to one day ahead of now (clock skew between phones)', () => {
+    const f = validFile()
+    f.exportedAt = NOW + DAY_MS
+    f.meta = { firstUseAt: NOW + DAY_MS }
+    expect(parseObj(f).ok).toBe(true)
   })
 
   it('meta without lastCurrency', () => {
@@ -205,6 +222,47 @@ describe('parseBackup rejects', () => {
       const f = validFile()
       f.exportedAt = v
       expectRejected(JSON.stringify(f), 'invalid')
+    }
+  })
+
+  it('an exportedAt that is not a valid Date or is more than a day in the future (it is formatted on screen)', () => {
+    for (const v of [Number.MAX_SAFE_INTEGER, 8.64e15 + 1, 8.64e15, NOW + DAY_MS + 1, 1e15]) {
+      const f = validFile()
+      f.exportedAt = v
+      const r = expectRejected(JSON.stringify(f), 'invalid')
+      expect(backupErrorMessage(r.code)).toContain('ข้อมูลเดิมไม่ถูกเปลี่ยนแปลง')
+    }
+  })
+
+  it('meta timestamps that are not a valid Date or are too far in the future', () => {
+    for (const m of [
+      { firstUseAt: Number.MAX_SAFE_INTEGER },
+      { firstUseAt: NOW + DAY_MS + 1 },
+      { firstUseAt: 1, lastBackupAt: Number.MAX_SAFE_INTEGER },
+      { firstUseAt: 1, lastBackupAt: NOW + DAY_MS + 1 },
+      { firstUseAt: 1, lastBackupAt: 'x' },
+      { firstUseAt: 1, lastBackupAt: -1 },
+    ]) {
+      const f = validFile()
+      f.meta = m
+      expectRejected(JSON.stringify(f), 'invalid')
+    }
+  })
+
+  it('a present lastBackupAt that is valid is accepted but not kept', () => {
+    const f = validFile()
+    f.meta = { firstUseAt: 1, lastBackupAt: NOW }
+    const r = parseObj(f)
+    expect(r.ok && r.backup.meta).toEqual({ firstUseAt: 1 })
+  })
+
+  it('no Categories at all (the app would be left unusable)', () => {
+    for (const entriesValue of [[], validFile().entries]) {
+      const f = validFile()
+      f.categories = []
+      f.entries = entriesValue
+      const r = expectRejected(JSON.stringify(f), 'invalid')
+      expect(backupErrorMessage(r.code)).toBe('ไฟล์สำรองเสียหายหรือข้อมูลไม่ครบ ข้อมูลเดิมไม่ถูกเปลี่ยนแปลง')
     }
   })
 
